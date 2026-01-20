@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const newsRoutes = require("./routes/news.routes");
 const connectDB = require("./config/db");
+const { scrapeNews } = require("./services/scraper");
 
 const app = express();
 
@@ -20,4 +21,6 @@ app.use("/api", newsRoutes);
 const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  // Start scraping on server start (non-blocking)
+  scrapeNews();
 });
